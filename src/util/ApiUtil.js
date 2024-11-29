@@ -96,3 +96,28 @@ export const loginApi = async (username, password) => {
     return response;
   }
 };
+
+
+// This function makes an API call to http://localhost:8080/user/reset/{emailId} - emailId is passed as path variable
+
+export const forgotPasswordApi = async (email) => {
+
+  let response = frameResponse();
+
+  try {
+    const url = `${API_BASE_URL}/user/reset/${email}`;
+    const apiResponse = await axios.get(url);
+    if (apiResponse.status === 200) {
+      response = frameResponse(1);
+    }
+} catch (err) {
+    if (err.response) {
+      response = frameResponse(0, err.response.data.message);
+    }
+    console.log(err);
+} finally {
+    return response;
+}
+
+
+}
