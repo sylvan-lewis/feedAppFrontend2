@@ -41,7 +41,7 @@ const ResetPassword = () => {
         formikRef.current.setFieldValue("formMessage", apiResponse.payLoad);
       }
       setIsFetching(false);
- }gi
+ }
   };
   // vaidation for the fields using Yup
   const ResetPasswordSchema = Yup.object().shape({
