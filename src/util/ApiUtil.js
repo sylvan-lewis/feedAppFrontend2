@@ -121,9 +121,12 @@ export const forgotPasswordApi = async (email) => {
 
 
 }
-
+// This function makes an API call to http://localhost:8080/user/reset
+// new password is passed as a request body
+// token(we recieved in the email) taken is passed into the header under Authorization
 export const resetPasswordApi = async (token, password) => {
   
+  // setting the inital value of status to 0 and payLoad to "Invalid request. Pleaseu try again later."
   let response = frameResponse();
 
   try {
