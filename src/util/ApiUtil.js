@@ -68,3 +68,31 @@ export const verifyEmailApi = async (token) => {
     return response;
   }
 };
+
+// THis function makes an API call to http://localhost:8080/user/login in the backend to the backend
+
+export const loginApi = async () => {
+  // setting inital valeu of status to 0 and payload request to "Invalid request. Please try again later."
+  let response = frameResponse();
+
+  try {
+    const url = `${API_BASE_URL}/user/login`;
+    const apiResponse = await axios.post(url, { username, password });
+    if (apiResponse.status === 200) {
+      //userDAta will consist fo the body of the response
+      //token is the token we extract from the headers- authorization
+      const payLoad = {
+        userData: apiResponse.data,
+        token: apiResponse.headers.authorization,
+      };
+      response = frameResponse(1, payLoad);
+    }
+  } catch (err) {
+    if (err.response) {
+      response = frameResponse(0, err.response.data.message);
+    }
+    console.log(err);
+  } finally {
+    return response;
+  }
+};
