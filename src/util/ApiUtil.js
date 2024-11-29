@@ -71,7 +71,7 @@ export const verifyEmailApi = async (token) => {
 
 // THis function makes an API call to http://localhost:8080/user/login in the backend to the backend
 
-export const loginApi = async () => {
+export const loginApi = async (username, password) => {
   // setting inital valeu of status to 0 and payload request to "Invalid request. Please try again later."
   let response = frameResponse();
 
