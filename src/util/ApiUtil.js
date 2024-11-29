@@ -23,7 +23,6 @@ export const registerApi = async (
   phone
 ) => {
   let response = frameResponse();
-
   try {
     const url = `${API_BASE_URL}/user/signup`;
     const apiResponse = await axios.post(url, {
@@ -34,7 +33,6 @@ export const registerApi = async (
       lastName,
       phone,
     });
-
     if (apiResponse.status === 200) {
       response = frameResponse(1);
     }
@@ -42,7 +40,7 @@ export const registerApi = async (
     if (err.response) {
       response = frameResponse(0, err.response.data.message);
     }
-    console.error("Error during API call:", err);
+    console.log(err);
   } finally {
     return response;
   }
