@@ -126,7 +126,7 @@ export const forgotPasswordApi = async (email) => {
 // token(we recieved in the email) taken is passed into the header under Authorization
 export const resetPasswordApi = async (token, password) => {
   
-  // setting the inital value of status to 0 and payLoad to "Invalid request. Pleaseu try again later."
+  // setting the inital value of status to 0 and payLoad to "Invalid request. Please try again later."
   let response = frameResponse();
 
   try {
@@ -140,6 +140,28 @@ export const resetPasswordApi = async (token, password) => {
     );
     if (apiResponse.status === 200) {
       response = frameResponse(1);
+    }
+} catch (err) {
+    if (err.response) {
+      response = frameResponse(0, err.response.data.message);
+    }
+    console.log(err);
+} finally {
+    return response;
+}
+};
+
+export const sessionApi = async (token) => {
+ 
+  let response = frameResponse();
+
+  try {
+    const url = `${API_BASE_URL}/user/get`;
+    const apiResponse = await axios.get(url, {
+      headers: { Authorization: frameToken(token) },
+    });
+    if (apiResponse.status === 200) {
+      response = frameResponse(1, apiResponse.data);
     }
 } catch (err) {
     if (err.response) {
