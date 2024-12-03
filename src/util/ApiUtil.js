@@ -97,11 +97,9 @@ export const loginApi = async (username, password) => {
   }
 };
 
-
 // This function makes an API call to http://localhost:8080/user/reset/{emailId} - emailId is passed as path variable
 
 export const forgotPasswordApi = async (email) => {
-
   let response = frameResponse();
 
   try {
@@ -110,22 +108,19 @@ export const forgotPasswordApi = async (email) => {
     if (apiResponse.status === 200) {
       response = frameResponse(1);
     }
-} catch (err) {
+  } catch (err) {
     if (err.response) {
       response = frameResponse(0, err.response.data.message);
     }
     console.log(err);
-} finally {
+  } finally {
     return response;
-}
-
-
-}
+  }
+};
 // This function makes an API call to http://localhost:8080/user/reset
 // new password is passed as a request body
 // token(we recieved in the email) taken is passed into the header under Authorization
 export const resetPasswordApi = async (token, password) => {
-  
   // setting the inital value of status to 0 and payLoad to "Invalid request. Please try again later."
   let response = frameResponse();
 
@@ -141,18 +136,17 @@ export const resetPasswordApi = async (token, password) => {
     if (apiResponse.status === 200) {
       response = frameResponse(1);
     }
-} catch (err) {
+  } catch (err) {
     if (err.response) {
       response = frameResponse(0, err.response.data.message);
     }
     console.log(err);
-} finally {
+  } finally {
     return response;
-}
+  }
 };
 
 export const sessionApi = async (token) => {
- 
   let response = frameResponse();
 
   try {
@@ -163,14 +157,14 @@ export const sessionApi = async (token) => {
     if (apiResponse.status === 200) {
       response = frameResponse(1, apiResponse.data);
     }
-} catch (err) {
+  } catch (err) {
     if (err.response) {
       response = frameResponse(0, err.response.data.message);
     }
     console.log(err);
-} finally {
+  } finally {
     return response;
-}
+  }
 };
 
 export const updatePublicProfileApi = async (
@@ -181,9 +175,8 @@ export const updatePublicProfileApi = async (
   headline,
   picture
 ) => {
-  
   let response = frameResponse();
- 
+
   try {
     const url = `${API_BASE_URL}/user/update/profile`;
     const apiResponse = await axios.post(
@@ -200,13 +193,33 @@ export const updatePublicProfileApi = async (
     if (apiResponse.status === 200) {
       response = frameResponse(1, apiResponse.data);
     }
-} catch (err) {
+  } catch (err) {
     if (err.response) {
       response = frameResponse(0, err.response.data.message);
     }
     console.log(err);
-} finally {
+  } finally {
     return response;
-}
+  }
 };
 
+export const getOthersFeedsApi = async (token, pageNumber) => {
+  let response = frameResponse();
+
+  try {
+    const url = `${API_BASE_URL}/feeds/other/${pageNumber}/5`;
+    const apiResponse = await axios.get(url, {
+      headers: { Authorization: frameToken(token) },
+    });
+    if (apiResponse.status === 200) {
+      response = frameResponse(1, apiResponse.data);
+    }
+  } catch (err) {
+    if (err.response) {
+      response = frameResponse(0, err.response.data.message);
+    }
+    console.log(err);
+  } finally {
+    return response;
+  }
+};
