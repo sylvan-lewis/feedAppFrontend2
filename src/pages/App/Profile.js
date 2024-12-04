@@ -42,9 +42,16 @@ const Profile = () => {
           lastName={userData.lastName}
           phone={userData.phone}
         />
-
       </div>
-      <div>{/* {#UpdatePublicProfile Component} */}</div>
+      <div>
+        <UpdatePublicProfile
+          bio={publicProfile && publicProfile.bio}
+          city={publicProfile && publicProfile.city}
+          country={publicProfile && publicProfile.country}
+          headline={publicProfile && publicProfile.headline}
+          picture={publicProfile && publicProfile.picture}
+        />
+      </div>
     </main>
   );
 };
