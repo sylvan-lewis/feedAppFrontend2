@@ -275,3 +275,29 @@ export const addFeedMetaDataApi = async (token, feedId, isLike, comment) => {
     return response;
   }
 };
+
+// Get request -> http://localhost:8080/feeds/user/{pageNum}/{pagesize}
+//Since this is a protected - we will pass the token tot he header of the request
+
+export const getMyFeedsApi = async (token, pageNumber) => {
+ 
+  // setting the inital value of status to 0 and payLoad to "Invalid request. Please try again later."
+  let response = frameResponse();
+
+  try {
+    const url = `${API_BASE_URL}/feeds/user/${pageNumber}/5`;
+    const apiResponse = await axios.get(url, {
+      headers: { Authorization: frameToken(token) },
+    });
+    if (apiResponse.status === 200) {
+      response = frameResponse(1, apiResponse.data);
+    }
+  } catch (err) {
+    if (err.response) {
+      response = frameResponse(0, err.response.data.message);
+    }
+    console.log(err);
+  } finally {
+    return response;
+  }
+};
