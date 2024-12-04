@@ -289,6 +289,7 @@ export const getMyFeedsApi = async (token, pageNumber) => {
     const apiResponse = await axios.get(url, {
       headers: { Authorization: frameToken(token) },
     });
+    //if the response is 200 ok then update the payload with body of the response (apiResponse.data)
     if (apiResponse.status === 200) {
       response = frameResponse(1, apiResponse.data);
     }
