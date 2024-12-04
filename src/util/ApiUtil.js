@@ -317,9 +317,8 @@ export const updateBasicProfileApi = async (
   phone
 ) => {
   let response = frameResponse();
-};
 
-//setting the initial value of status to 0 and payLoad to "Invalid request. Please try again later."
+  //setting the initial value of status to 0 and payLoad to "Invalid request. Please try again later."
 
 try {
   const url = `${API_BASE_URL}/user/update`;
@@ -347,3 +346,4 @@ try {
 } finally {
   return response;
 }
+};
