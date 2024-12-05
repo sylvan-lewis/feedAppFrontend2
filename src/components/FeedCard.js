@@ -7,6 +7,8 @@ import { AppContext } from "../context/applicationContext";
 
 import { addFeedMetaDataApi } from "../util/ApiUtil";
 
+import { deleteFeedApi } from "../util/ApiUtil";
+
 const FeedCard = ({
   feedId,
   picture,
@@ -17,6 +19,7 @@ const FeedCard = ({
   lastName,
   profilePicture,
   feedMetaData = [],
+  loadOnDelete = undefined,
 }) => {
   const formikRef = useRef();
 
@@ -59,28 +62,30 @@ const FeedCard = ({
     cPicture,
     cComment,
     cCreatedOn,
-}) => (  <div className="text-black p-4 antialiased flex">
-    <img className="rounded-full h-8 w-8 mr-2 mt-1 " src={cPicture} />
-    <div>
-      <div className="bg-gray-100 rounded-lg px-4 pt-2 pb-2.5">
-        <div className="font-semibold text-sm leading-relaxed">
-          {cFirstName} {cLastName}
+  }) => (
+    <div className="text-black p-4 antialiased flex">
+      <img className="rounded-full h-8 w-8 mr-2 mt-1 " src={cPicture} />
+      <div>
+        <div className="bg-gray-100 rounded-lg px-4 pt-2 pb-2.5">
+          <div className="font-semibold text-sm leading-relaxed">
+            {cFirstName} {cLastName}
+          </div>
+          <div className="text-xs leading-snug md:leading-normal">
+            {cComment}
+          </div>
         </div>
-        <div className="text-xs leading-snug md:leading-normal">
-          {cComment}
+        <div className="text-xs  mt-0.5 text-gray-500">
+          {cCreatedOn !== "now" ? (
+            <Moment format="LLL">{cCreatedOn}</Moment>
+          ) : (
+            "now"
+          )}
         </div>
-      </div>
-      <div className="text-xs  mt-0.5 text-gray-500">
-        {cCreatedOn !== "now" ? (
-          <Moment format="LLL">{cCreatedOn}</Moment>
-        ) : (
-          "now"
-        )}
       </div>
     </div>
-  </div>);
+  );
 
-const addFeedMetaData = async (isLike, comment = "") => {
+  const addFeedMetaData = async (isLike, comment = "") => {
     if (!isFetching) {
       setIsFetching(true);
 
@@ -115,22 +120,39 @@ const addFeedMetaData = async (isLike, comment = "") => {
     if (!userLiked) {
       addFeedMetaData(true);
     }
-};
+  };
 
-const addComment = async (values) => {
+  const addComment = async (values) => {
     addFeedMetaData(false, values.comment);
-};
+  };
 
-const AddCommentSchema = Yup.object().shape({
+  const AddCommentSchema = Yup.object().shape({
     comment: Yup.string().required("Required"),
   });
 
-  
+  const deleteFeed = async () => {
+    if (!isFetching) {
+      setIsFetching(true);
+      try {
+        const apiResponse = await deleteFeedApi(token, feedId);
+        if (apiResponse.status === 1) {
+          loadOnDelete(0);
+        } else {
+          console.error(apiResponse.message);
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setIsFetching(false);
+      }
+    }
+  };
 
-  return (<div className="bg-white shadow rounded-lg mb-5">
-    <div className="flex w-full border-t border-gray-100">
-      <div className="flex flex-row w-full py-2">
-      <div className="flex flex-row px-2 py-3 mx-3">
+  return (
+    <div className="bg-white shadow rounded-lg mb-5">
+      <div className="flex w-full border-t border-gray-100">
+        <div className="flex flex-row w-full py-2">
+          <div className="flex flex-row px-2 py-3 mx-3">
             <img
               className="w-12 h-12 object-cover rounded-full shadow cursor-pointer"
               alt="User avatar"
@@ -149,19 +171,37 @@ const AddCommentSchema = Yup.object().shape({
                 </div>
               </div>
             </div>
-</div>
+          </div>
+        </div>
       </div>
-    </div>
-      {/* {#DeleteFeedButton Section} */}
-    <div className="border-b border-gray-100"></div>
-    <div className="text-gray-400 font-medium text-sm mb-7 mt-6 mx-3 px-2">
+      {loadOnDelete && (
+          <div
+            className="flex flex-col justify-center m-5"
+            onClick={deleteFeed}
+          >
+            <span className="transition ease-out duration-300 hover:bg-gray-50 bg-gray-100 h-8 px-2 py-2 text-center rounded-full text-gray-100 cursor-pointer">
+              <svg
+                className="h-4 w-4 text-gray-500"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="currentColor"
+                  d="M7 21q-.825 0-1.413-.588T5 19V6H4V4h5V3h6v1h5v2h-1v13q0 .825-.588 1.413T17 21H7ZM17 6H7v13h10V6ZM9 17h2V8H9v9Zm4 0h2V8h-2v9ZM7 6v13V6Z"
+                />
+              </svg>
+            </span>
+          </div>
+)}
+      <div className="border-b border-gray-100"></div>
+      <div className="text-gray-400 font-medium text-sm mb-7 mt-6 mx-3 px-2">
         <img className="rounded w-full" src={picture} />
-  </div>
+      </div>
 
-<div className="text-gray-800 text-sm mb-6 mx-3 px-2">{content}</div>
+      <div className="text-gray-800 text-sm mb-6 mx-3 px-2">{content}</div>
 
-    <div className="flex w-full border-t border-gray-100">
-    <div className="mt-3 mx-5 flex flex-row text-xs" onClick={addLike}>
+      <div className="flex w-full border-t border-gray-100">
+        <div className="mt-3 mx-5 flex flex-row text-xs" onClick={addLike}>
           <span className="transition ease-out duration-300 hover:bg-gray-50 bg-gray-100 h-8 px-2 py-2 text-center rounded-full text-gray-100 cursor-pointer">
             <svg
               className={`h-4 w-4 ${
@@ -179,8 +219,8 @@ const AddCommentSchema = Yup.object().shape({
               ></path>
             </svg>
           </span>
-  </div>
-   <div className="mt-3 mx-5 w-full flex justify-end text-xs">
+        </div>
+        <div className="mt-3 mx-5 w-full flex justify-end text-xs">
           <div className="flex text-gray-700  rounded-md mb-2 mr-4 items-center">
             Likes:{" "}
             <div className="ml-1 text-gray-400 text-ms"> {noOfLikes}</div>
@@ -189,9 +229,9 @@ const AddCommentSchema = Yup.object().shape({
             Comments:
             <div className="ml-1 text-gray-400 text-ms"> {comments.length}</div>
           </div>
-  </div>
-    </div>
-    <div key={comments}>
+        </div>
+      </div>
+      <div key={comments}>
         {comments.map(
           (
             { cFirstName, cLastName, cPicture, cComment, cCreatedOn },
@@ -207,8 +247,8 @@ const AddCommentSchema = Yup.object().shape({
             />
           )
         )}
-</div>
-<Formik
+      </div>
+      <Formik
         innerRef={formikRef}
         initialValues={{
           comment: "",
@@ -250,8 +290,9 @@ const AddCommentSchema = Yup.object().shape({
             </div>
           </Form>
         )}
-</Formik>
-</div>);
+      </Formik>
+    </div>
+  );
 };
 
 export default FeedCard;

@@ -347,3 +347,27 @@ try {
   return response;
 }
 };
+
+export const deleteFeedApi = async (token, feedId) => {
+ 
+  // setting the inital value of status to 0 and payLoad to "Invalid request. Please try again later."
+  let response = frameResponse();
+
+  try {
+    const url = `${API_BASE_URL}/feeds/${feedId}`;
+    const apiResponse = await axios.delete(url, {
+      headers: { Authorization: frameToken(token) },
+    });
+    //if the response is 200 ok then update the payload with body of the response (apiResponse.data)
+    if (apiResponse.status === 200) {
+      response = frameResponse(1, apiResponse.data);
+    }
+  } catch (err) {
+    if (err.response) {
+      response = frameResponse(0, err.response.data.message);
+    }
+    console.log(err);
+  } finally {
+    return response;
+  }
+};

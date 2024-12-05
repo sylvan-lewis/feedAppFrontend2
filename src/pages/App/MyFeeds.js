@@ -19,6 +19,9 @@ const MyFeeds = () => {
   const [pageNumber, setPageNumber] = useState(0); // this will keep track of the page number
   const [hasMore, setHasMore] = useState(true); // this will keep track of whether there are more feeds to load or not
 
+
+
+  
   useEffect(() => {
     document.title = "My Feeds | Feed App";
     getMyFeeds(0);
@@ -89,6 +92,7 @@ const MyFeeds = () => {
                   lastName={user.lastName}
                   profilePicture={user.profile.picture}
                   feedMetaData={feedMetaData}
+                  loadOnDelete={getMyFeeds}
                 />
               )
             )}
